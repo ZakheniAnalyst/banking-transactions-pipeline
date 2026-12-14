@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_customers
+    columns:
+      - name: customer_sk
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+  - name: dim_accounts
+    columns:
+      - name: account_sk
+        tests: [unique, not_null]
+      - name: account_id
+        tests: [not_null]
+  - name: dim_cards
+    columns:
+      - name: card_sk
+        tests: [unique, not_null]
+      - name: card_id
+        tests: [not_null]
+  - name: dim_loans
+    columns:
+      - name: loan_sk
+        tests: [unique, not_null]
+      - name: loan_id
+        tests: [not_null]
+  - name: dim_branches
+    columns:
+      - name: branch_id
+        tests: [unique, not_null]
+  - name: dim_employees
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+  - name: fct_transactions
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: account_sk
+        tests: [not_null]
+  - name: fct_card_transactions
+    columns:
+      - name: card_txn_id
+        tests: [unique, not_null]
+      - name: card_sk
+        tests: [not_null]
+  - name: fct_loan_payments
+    columns:
+      - name: payment_id
+        tests: [unique, not_null]
+      - name: loan_sk
+        tests: [not_null]
+  - name: fct_support_tickets
+    columns:
+      - name: ticket_id
+        tests: [unique, not_null]

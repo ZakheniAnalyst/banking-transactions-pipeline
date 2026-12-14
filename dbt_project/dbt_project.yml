@@ -1,0 +1,27 @@
+name: 'banking_transactions_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'banking_databricks'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  banking_transactions_dbt:
+    staging:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+
+snapshots:
+  banking_transactions_dbt:
+    +target_schema: snapshots

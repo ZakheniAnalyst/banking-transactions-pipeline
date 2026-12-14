@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: bronze
+    catalog: workspace
+    schema: bronze
+    tables:
+      - name: customers
+        columns:
+          - name: customer_id
+            tests: [unique, not_null]
+      - name: accounts
+        columns:
+          - name: account_id
+            tests: [unique, not_null]
+      - name: transactions
+        columns:
+          - name: transaction_id
+            tests: [unique, not_null]
+      - name: cards
+        columns:
+          - name: card_id
+            tests: [unique, not_null]
+      - name: card_transactions
+        columns:
+          - name: card_txn_id
+            tests: [unique, not_null]
+      - name: loans
+        columns:
+          - name: loan_id
+            tests: [unique, not_null]
+      - name: loan_payments
+        columns:
+          - name: payment_id
+            tests: [unique, not_null]
+      - name: branches
+        columns:
+          - name: branch_id
+            tests: [unique, not_null]
+      - name: employees
+        columns:
+          - name: employee_id
+            tests: [unique, not_null]
+      - name: support_tickets
+        columns:
+          - name: ticket_id
+            tests: [unique, not_null]

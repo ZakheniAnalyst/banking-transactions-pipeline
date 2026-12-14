@@ -1,0 +1,48 @@
+snapshots:
+  - name: snap_customers
+    relation: ref('stg_customers')
+    config:
+      target_schema: snapshots
+      unique_key: customer_id
+      strategy: check
+      check_cols:
+        - city
+        - state
+        - occupation
+        - annual_income
+        - credit_score
+      invalidate_hard_deletes: true
+
+  - name: snap_accounts
+    relation: ref('stg_accounts')
+    config:
+      target_schema: snapshots
+      unique_key: account_id
+      strategy: check
+      check_cols:
+        - account_type
+        - status
+        - branch_id
+      invalidate_hard_deletes: true
+
+  - name: snap_cards
+    relation: ref('stg_cards')
+    config:
+      target_schema: snapshots
+      unique_key: card_id
+      strategy: check
+      check_cols:
+        - credit_limit
+        - status
+      invalidate_hard_deletes: true
+
+  - name: snap_loans
+    relation: ref('stg_loans')
+    config:
+      target_schema: snapshots
+      unique_key: loan_id
+      strategy: check
+      check_cols:
+        - interest_rate
+        - status
+      invalidate_hard_deletes: true
