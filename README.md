@@ -8,14 +8,17 @@ An end-to-end, cloud-native **Analytics Engineering & Data Engineering** pipelin
 
 ```mermaid
 flowchart LR
-    A[Kaggle Banking Dataset<br/>10 CSVs / ~5.87M Rows] -->|Python + Boto3 + PyArrow<br/>Row & Byte Validation| B[(AWS S3 Data Lake<br/>Partitioned Parquet + Manifest)]
-    B -->|Databricks SDK + Unity Catalog Volume<br/>CTAS + Count Assertions| C[(Databricks Bronze<br/>workspace.bronze)]
-    C -->|dbt Core Views<br/>Type Casting & Standardization| D[(Databricks Silver<br/>workspace.silver)]
-    D -->|dbt Snapshot<br/>SCD Type 2 History| E[(SCD2 Snapshots<br/>workspace.snapshots)]
-    D & E -->|dbt Incremental MERGE<br/>Point-in-Time Joins & Tests| F[(Databricks Gold<br/>workspace.gold)]
-    F -->|DirectQuery / Import| G[Power BI Executive Dashboards]
-    H[Apache Airflow 3<br/>GitHub Codespaces] -.->|Orchestrates| A & B & C & D & E & F
-```
+    A["Kaggle Banking Dataset (10 CSVs / 5.87M Rows)"] -->|Python + Boto3 + PyArrow| B[("AWS S3 Data Lake (Parquet + Manifest)")]
+    B -->|Databricks SDK + CTAS| C[("Databricks Bronze (workspace.bronze)")]
+    C -->|dbt Core Views| D[("Databricks Silver (workspace.silver)")]
+    D -->|dbt Snapshot SCD Type 2| E[("SCD2 Snapshots (workspace.snapshots)")]
+    D -->|dbt Incremental MERGE| F[("Databricks Gold (workspace.gold)")]
+    E -->|Point-in-Time Joins| F
+    F -->|DirectQuery / Import| G["Power BI Executive Dashboards"]
+    H["Apache Airflow 3 (GitHub Codespaces)"] -.->|Orchestrates| B
+    H -.->|Orchestrates| C
+    H -.->|Orchestrates| F
+
 
 ### Tech Stack
 * **Cloud Storage:** AWS S3 (`eu-north-1`) — Partitioned Parquet landing zone (`load_date=YYYY-MM-DD`) + CSV validation manifests
